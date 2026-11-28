@@ -1,10 +1,19 @@
 import Path from "path";
-import Readline, {Direction} from "readline";
+import type {Direction} from "readline";
 import {Injectable} from "../decorators";
+import {StdinService} from "./StdinService";
+import {StdoutService} from "./StdoutService";
+import {StderrService} from "./StderrService";
 
 
 @Injectable("CORE_PROCESS_SERVICE")
 export class ProcessService {
+    public constructor(
+        protected readonly stdinService: StdinService,
+        protected readonly stdoutService: StdoutService,
+        protected readonly stderrService: StderrService
+    ) {}
+
     public get UID(): string | undefined {
         if(!process.getuid) {
             return undefined;
@@ -21,32 +30,37 @@ export class ProcessService {
         return `${process.getgid()}`;
     }
 
-    public get rows(): number {
-        return this.stdout.rows;
-    }
-
-    public get columns(): number {
-        return this.stdout.columns;
-    }
-
-    public get stdin(): NodeJS.ReadStream {
-        return process.stdin;
-    }
-
-    public get stdout(): NodeJS.WriteStream {
-        return process.stdout;
-    }
-
-    public get stderr(): NodeJS.WriteStream {
-        return process.stderr;
-    }
-
     public get exitCode() {
         return process.exitCode;
     }
 
     public set exitCode(exitCode: number | string | undefined | null) {
         process.exitCode = exitCode;
+    }
+
+    /** @deprecated */
+    public get rows(): number {
+        return this.stdoutService.rows;
+    }
+
+    /** @deprecated */
+    public get columns(): number {
+        return this.stdoutService.columns;
+    }
+
+    /** @deprecated */
+    public get stdin(): NodeJS.ReadStream {
+        return this.stdinService.stream;
+    }
+
+    /** @deprecated */
+    public get stdout(): NodeJS.WriteStream {
+        return this.stdoutService.stream;
+    }
+
+    /** @deprecated */
+    public get stderr(): NodeJS.WriteStream {
+        return this.stderrService.stream;
     }
 
     public pwd(path: string = ""): string {
@@ -61,8 +75,9 @@ export class ProcessService {
         process.chdir(path);
     }
 
+    /** @deprecated */
     public write(chunk: string | Buffer): boolean {
-        return this.stdout.write(chunk);
+        return this.stdoutService.write(chunk);
     }
 
     public getEnv(key: string): string | undefined;
@@ -79,23 +94,28 @@ export class ProcessService {
         process.env[key] = value;
     }
 
+    /** @deprecated */
     public moveCursor(dx: number, dy: number): void {
-        Readline.moveCursor(this.stdout, dx, dy);
+        this.stdoutService.moveCursor(dx, dy);
     }
 
+    /** @deprecated */
     public cursorTo(x: number, y?: number): void {
-        Readline.cursorTo(this.stdout, x, y);
+        this.stdoutService.cursorTo(x, y);
     }
 
+    /** @deprecated */
     public clearLine(dir: Direction): void {
-        Readline.clearLine(this.stdout, dir);
+        this.stdoutService.clearLine(dir);
     }
 
+    /** @deprecated */
     public saveCursor(): void {
-        this.stdout.write("\x1b[s");
+        this.stdoutService.saveCursor();
     }
 
+    /** @deprecated */
     public restoreCursor(): void {
-        this.stdout.write("\x1b[u");
+        this.stdoutService.restoreCursor();
     }
 }
