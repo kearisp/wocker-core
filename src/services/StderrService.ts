@@ -1,6 +1,6 @@
 import {Inject, Injectable} from "../decorators";
-import {STDERR_KEY} from "../env";
 import {WriteStreamService} from "./WriteStreamService";
+import {STDERR_KEY} from "../env";
 
 
 @Injectable("CORE_STDERR_SERVICE")

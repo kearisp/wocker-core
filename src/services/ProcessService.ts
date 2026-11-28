@@ -118,4 +118,12 @@ export class ProcessService {
     public restoreCursor(): void {
         this.stdoutService.restoreCursor();
     }
+
+    public on(type: string, handler: () => void): () => void {
+        process.on(type, handler);
+
+        return () => {
+            process.off(type, handler);
+        };
+    }
 }

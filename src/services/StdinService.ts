@@ -1,6 +1,6 @@
 import {Inject, Injectable} from "../decorators";
-import {STDIN_KEY} from "../env";
 import {ReadStreamService} from "./ReadStreamService";
+import {STDIN_KEY} from "../env";
 
 
 @Injectable("CORE_STDIN_SERVICE")

@@ -1,7 +1,7 @@
 import Readline, {Direction} from "readline";
 
 
-export abstract class WriteStreamService {
+export class WriteStreamService {
     public constructor(
         public readonly stream: NodeJS.WriteStream
     ) {}
@@ -40,5 +40,17 @@ export abstract class WriteStreamService {
 
     public restoreCursor(): void {
         this.write("\x1b[u");
+    }
+
+    public getWindowSize(): [number, number] {
+        return this.stream.getWindowSize();
+    }
+
+    public on(type: string, handle: () => void) {
+        this.stream.on(type, handle);
+
+        return () => {
+            this.stream.off(type, handle);
+        };
     }
 }

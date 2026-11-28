@@ -1,4 +1,4 @@
-export abstract class ReadStreamService {
+export class ReadStreamService {
     public constructor(
         public readonly stream: NodeJS.ReadStream
     ) {}
