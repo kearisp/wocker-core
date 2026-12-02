@@ -2,7 +2,7 @@ import OS from "os";
 import Path from "path";
 
 
-export const WOCKER_VERSION = "1.1.7";
+export const WOCKER_VERSION = "1.1.10";
 export const WOCKER_VERSION_KEY = "__WOCKER_VERSION__";
 export const WOCKER_DATA_DIR: string = process.env.WS_DIR || Path.join(OS.homedir(), ".workspace");
 export const WOCKER_DATA_DIR_KEY = "__WOCKER_DATA_DIR__";
@@ -11,6 +11,9 @@ export const WOCKER_INTERNAL_ALLOWED_MOUNTS: string[] = [
     "/var/run/docker.sock.raw"
 ];
 export const FILE_SYSTEM_DRIVER_KEY = "__FILE_SYSTEM_DRIVER_";
+export const STDIN_KEY = "__STDIN_STREAM__";
+export const STDOUT_KEY = "__STDOUT_STREAM__";
+export const STDERR_KEY = "__STDERR_STREAM__";
 export const PLUGIN_DIR_KEY = "PLUGIN_DIR";
 export const IS_CONTROLLER_METADATA = "IS_CONTROLLER";
 export const IS_GLOBAL_METADATA = "IS_GLOBAL";

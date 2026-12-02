@@ -5,3 +5,8 @@ export * from "./EventService";
 export * from "./LogService";
 export * from "./ProcessService";
 export * from "./ProjectRepository";
+export * from "./ReadStreamService";
+export * from "./StderrService";
+export * from "./StdinService";
+export * from "./StdoutService";
+export * from "./WriteStreamService";

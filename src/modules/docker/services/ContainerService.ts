@@ -73,6 +73,8 @@ export namespace ContainerService {
 
     export type LogsParams = {
         signal?: AbortSignal;
+        timestamps?: boolean;
+        follow?: boolean;
         tail?: number;
     };
 }

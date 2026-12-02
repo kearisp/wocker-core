@@ -5,6 +5,9 @@ import {
     AppConfigService,
     AppFileSystemService,
     ProcessService,
+    StdinService,
+    StdoutService,
+    StderrService,
     EventService,
     LogService,
     ProjectRepository
@@ -14,7 +17,10 @@ import {
     WOCKER_VERSION,
     WOCKER_DATA_DIR_KEY,
     WOCKER_DATA_DIR,
-    FILE_SYSTEM_DRIVER_KEY
+    FILE_SYSTEM_DRIVER_KEY,
+    STDIN_KEY,
+    STDOUT_KEY,
+    STDERR_KEY
 } from "../env";
 
 
@@ -30,11 +36,26 @@ import {
             provide: WOCKER_DATA_DIR_KEY,
             useValue: WOCKER_DATA_DIR
         },
+        {
+            provide: STDIN_KEY,
+            useValue: process.stdin
+        },
+        {
+            provide: STDOUT_KEY,
+            useValue: process.stdout
+        },
+        {
+            provide: STDERR_KEY,
+            useValue: process.stderr
+        },
         AppService,
         AppConfigService,
         AppFileSystemService,
         ProjectRepository,
         ProcessService,
+        StdinService,
+        StdoutService,
+        StderrService,
         EventService,
         LogService
     ],
@@ -43,11 +64,17 @@ import {
         WOCKER_VERSION_KEY,
         WOCKER_DATA_DIR_KEY,
         FILE_SYSTEM_DRIVER_KEY,
+        STDIN_KEY,
+        STDOUT_KEY,
+        STDERR_KEY,
         AppService,
         AppConfigService,
         AppFileSystemService,
         ProjectRepository,
         ProcessService,
+        StdinService,
+        StdoutService,
+        StderrService,
         EventService,
         LogService
     ]
