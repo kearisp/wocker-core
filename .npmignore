@@ -5,12 +5,19 @@
 .DS_Store
 
 # Source code
+/fixtures
 /src
 /test
+*.spec.ts
 *.spec.js
+
+# Builds
+/lib/tsconfig.tsbuildinfo
+/coverage
 
 # Build configs
 /.env
+/.secrets
 /package-lock.json
 /tsconfig.json
 /tsconfig.build.json
@@ -18,10 +25,6 @@
 /.babelrc.js
 /jest.config.ts
 /webpack.config.js
-
-# Builds
-/lib/tsconfig.tsbuildinfo
-/coverage
 
 # Dependency directories
 /node_modules
@@ -31,3 +34,5 @@ jspm_packages/
 
 # Development tools
 /.github
+/.gitignore
+/.gitmodules

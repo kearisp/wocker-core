@@ -1,11 +1,11 @@
+import {FileSystem, FileSystemDriver} from "@wocker/helpers";
 import {Inject, Injectable} from "../decorators";
-import {FileSystem} from "../makes";
 // noinspection ES6PreferShortImport
 import {Project} from "../makes/Project";
 import {ProjectConfig} from "../makes/ProjectConfig";
 import {AppService} from "./AppService";
 import {AppFileSystemService} from "./AppFileSystemService";
-import {FileSystemDriver, ProjectLayerType} from "../types";
+import {ProjectLayerType} from "../types";
 import {FILE_SYSTEM_DRIVER_KEY} from "../env";
 
 

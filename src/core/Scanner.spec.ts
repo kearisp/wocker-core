@@ -4,6 +4,7 @@ import {Module, Injectable, Global, Controller, Command, Completion, Param, Inje
 import {DynamicModule} from "../types";
 import {Scanner} from "./Scanner";
 import {Container} from "./Container";
+import {MODULE_KEY} from "../env";
 
 
 describe("Scanner", (): void => {
@@ -175,7 +176,8 @@ describe("Scanner", (): void => {
         const testModule = scanner.container.getModule(TestModule);
 
         expect(testModule.controllers.size).toBe(0);
-        expect(testModule.providers.size).toBe(0);
+        expect(testModule.providers.size).toBe(1);
+        expect(testModule.providers.has(MODULE_KEY)).toBe(true);
         expect(testModule.exports.size).toBe(0);
         expect(testModule.imports.size).toBe(0);
     });

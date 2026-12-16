@@ -1,5 +1,5 @@
 import {Injectable, Inject} from "../decorators";
-import {Version} from "../makes/Version";
+import {Version} from "@wocker/helpers";
 import {AppConfig} from "../makes/AppConfig";
 import {AppFileSystemService} from "./AppFileSystemService";
 import {ProcessService} from "./ProcessService";
@@ -94,6 +94,10 @@ export class AppService {
     public removeProject(name: string): void {
         this.config.removeProject(name);
         this.config.save();
+    }
+
+    public hasPlugin(name: string): boolean {
+        return this.config.plugins.some((ref) => ref.name === name);
     }
 
     public addPlugin(name: string, env?: PluginRef["env"]): void {

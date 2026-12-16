@@ -3,7 +3,7 @@ import {vol} from "memfs";
 import {Module, Controller, Event} from "../decorators";
 import {Factory} from "../core";
 import {EventService, EventHandle} from "./EventService";
-import {FileSystemDriver} from "../types";
+import {FileSystemDriver} from "@wocker/helpers";
 
 
 describe("EventService", (): void => {

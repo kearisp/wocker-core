@@ -1,6 +1,6 @@
 import {describe, it, expect, beforeEach} from "@jest/globals";
 import {vol} from "memfs";
-import {volumeFormat} from "../utils/volumeFormat";
+import {FileSystemDriver, Volume} from "@wocker/helpers";
 import {
     Module,
     Global
@@ -11,7 +11,7 @@ import {
     Factory
 } from "../core";
 import {Project} from "./Project";
-import {FileSystemDriver, ProjectType, ProviderType} from "../types";
+import {ProjectType, ProviderType} from "../types";
 import {WOCKER_DATA_DIR} from "../env";
 
 
@@ -147,26 +147,15 @@ describe("Project", (): void => {
             "/home/wocker/projects/test-project"
         );
 
-        const volume = volumeFormat({
-            source: "./",
-            destination: "/var/www",
-            options: "rw"
-        });
+        const volume = new Volume("./", "/var/www", "rw").toString();
 
-        project.volumeMount(volumeFormat({
-            source: "./",
-            destination: "/var/www",
-            options: "rw"
-        }));
+        project.volumeMount(volume);
 
         expect(project.volumes).toEqual([volume]);
 
         expect(project.getVolumeBySource("./")).toBe(volume);
 
-        project.volumeUnmount(volumeFormat({
-            source: "./",
-            destination: "/var/www"
-        }));
+        project.volumeUnmount(new Volume("./", "/var/www").toString());
 
         expect(project.volumes).toEqual([]);
     });

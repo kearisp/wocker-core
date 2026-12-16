@@ -3,6 +3,7 @@ export {Cli, CommandNotFoundError} from "@kearisp/cli";
 export * from "./core";
 export * from "./decorators";
 export * from "./exceptions";
+export * from "./hooks";
 export * from "./makes";
 export * from "./modules";
 export * from "./services";
@@ -15,10 +16,10 @@ export {
     EventService as AppEventsService
 } from "./services";
 export * from "./types";
-export {isSensitivePath} from "./utils/isSensitivePath";
 export {
     IS_MODULE_METADATA,
     MODULE_METADATA,
+    MODULE_KEY,
     FILE_SYSTEM_DRIVER_KEY,
     STDIN_KEY,
     STDOUT_KEY,

@@ -1,6 +1,6 @@
 import {describe, it, expect} from "@jest/globals";
 import {WOCKER_VERSION} from "./env";
-import {Version, FileSystem} from "./makes";
+import {Version, FileSystem} from "@wocker/helpers";
 
 
 describe("env", (): void => {

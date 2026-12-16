@@ -1,11 +1,11 @@
 import {Type, InjectionToken, ProviderType} from "../types";
 import {InstanceWrapper} from "./InstanceWrapper";
 import {ModuleWrapper} from "./ModuleWrapper";
-import {INJECT_TOKEN_METADATA} from "../env";
 import {Injectable} from "../decorators";
+import {INJECT_TOKEN_METADATA, CONTAINER_KEY} from "../env";
 
 
-@Injectable("CORE_CONTAINER")
+@Injectable(CONTAINER_KEY)
 export class Container {
     public readonly modules: Map<Type, ModuleWrapper> = new Map();
     public readonly moduleExportIndex: Map<InjectionToken, Set<ModuleWrapper>> = new Map();

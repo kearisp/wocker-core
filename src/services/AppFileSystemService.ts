@@ -1,6 +1,5 @@
 import {Injectable, Inject} from "../decorators";
-import {FileSystemDriver} from "../types";
-import {FileSystem} from "../makes/FileSystem";
+import {FileSystem, FileSystemDriver} from "@wocker/helpers";
 import {
     WOCKER_DATA_DIR_KEY,
     FILE_SYSTEM_DRIVER_KEY

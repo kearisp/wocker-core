@@ -1,4 +1,4 @@
-import {FileSystem} from "./FileSystem";
+import {FileSystem} from "@wocker/helpers";
 import {
     EnvConfig,
     PackageManagerType,
