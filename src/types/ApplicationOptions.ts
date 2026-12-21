@@ -1,4 +1,4 @@
-import {FileSystemDriver} from "./FileSystemDriver";
+import {FileSystemDriver} from "@wocker/helpers";
 
 
 export type ApplicationOptions = {

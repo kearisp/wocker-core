@@ -5,7 +5,7 @@ import {Container, Factory} from "../core";
 import {AppService} from "./AppService";
 import {AppFileSystemService} from "./AppFileSystemService";
 import {WOCKER_VERSION_KEY} from "../env";
-import {FileSystemDriver} from "../types";
+import {FileSystemDriver} from "@wocker/helpers";
 
 
 describe("AppService", (): void => {

@@ -6,7 +6,8 @@ import {Factory, Container} from "../core";
 import {AppConfigService} from "./AppConfigService";
 import {AppService} from "./AppService";
 import {AppFileSystemService} from "./AppFileSystemService";
-import {FileSystemDriver, PresetSource} from "../types";
+import {FileSystemDriver} from "@wocker/helpers";
+import {PresetSource} from "../types";
 import {WOCKER_DATA_DIR, WOCKER_VERSION_KEY} from "../env";
 
 

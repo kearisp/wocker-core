@@ -2,7 +2,7 @@ import {InjectionToken, ModuleMetadata, ProviderType, Type} from "../types";
 import {Container} from "./Container";
 import {InstanceWrapper} from "./InstanceWrapper";
 import {ControllerWrapper} from "./ControllerWrapper";
-import {INJECT_TOKEN_METADATA} from "../env";
+import {INJECT_TOKEN_METADATA, MODULE_KEY} from "../env";
 
 
 export class ModuleWrapper<TInput = any> {
@@ -16,8 +16,13 @@ export class ModuleWrapper<TInput = any> {
 
     public constructor(
         public readonly container: Container,
-        public readonly type: TInput
-    ) {}
+        public readonly type: Type<TInput>
+    ) {
+        this.addProvider({
+            provide: MODULE_KEY,
+            useClass: this.type
+        });
+    }
 
     public get<TInput = any, TResult = TInput>(type: InjectionToken<TInput>): TResult;
     public get<TInput = any, TResult = TInput, O extends boolean = boolean>(type: InjectionToken<TInput>, optional: O): O extends true ? TResult | undefined : TResult;

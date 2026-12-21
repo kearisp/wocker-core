@@ -1,4 +1,4 @@
-import {FileSystem} from "./FileSystem";
+import {FileSystem} from "@wocker/helpers";
 
 
 export abstract class PluginConfig {

@@ -6,7 +6,7 @@ import {ControllerWrapper} from "./ControllerWrapper";
 import {ModuleWrapper} from "./ModuleWrapper";
 import {CoreModule} from "./CoreModule";
 import {InstanceWrapper} from "./InstanceWrapper";
-import {IS_GLOBAL_METADATA, FILE_SYSTEM_DRIVER_KEY, MODULE_METADATA} from "../env";
+import {IS_GLOBAL_METADATA, FILE_SYSTEM_DRIVER_KEY, CONTAINER_KEY, MODULE_METADATA} from "../env";
 
 
 export class Scanner {
@@ -17,21 +17,33 @@ export class Scanner {
             fsDriver = fs
         } = options;
 
-        this.container = container || new Container();
-        this.container.globalProviders.set(
-            "CORE_CONTAINER",
-            new InstanceWrapper(new ModuleWrapper(this.container, null), {
-                provide: "CORE_CONTAINER",
-                useValue: this.container
-            })
-        );
-        this.container.globalProviders.set(
-            FILE_SYSTEM_DRIVER_KEY,
-            new InstanceWrapper(new ModuleWrapper(this.container, null), {
-                provide: FILE_SYSTEM_DRIVER_KEY,
-                useValue: fsDriver
-            })
-        );
+        if(!container) {
+            container = new Container();
+        }
+
+        const module = new ModuleWrapper(container, CoreModule);
+
+        if(!container.globalProviders.has(CONTAINER_KEY)) {
+            container.globalProviders.set(
+                CONTAINER_KEY,
+                new InstanceWrapper(module, {
+                    provide: CONTAINER_KEY,
+                    useValue: container
+                })
+            );
+        }
+
+        if(!container.globalProviders.has(FILE_SYSTEM_DRIVER_KEY)) {
+            container.globalProviders.set(
+                FILE_SYSTEM_DRIVER_KEY,
+                new InstanceWrapper(module, {
+                    provide: FILE_SYSTEM_DRIVER_KEY,
+                    useValue: fsDriver
+                })
+            );
+        }
+
+        this.container = container;
     }
 
     public async scan(moduleDefinition: Type | DynamicModule): Promise<void> {

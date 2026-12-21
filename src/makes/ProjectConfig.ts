@@ -1,5 +1,4 @@
-import {volumeParse} from "../utils/volumeParse";
-import {JsonEditor} from "./JsonEditor";
+import {JsonEditor, Volume} from "@wocker/helpers";
 import {Rules, concat, first, merge, record} from "./LayerResolver";
 import {EnvConfig, ProjectType, PresetMode} from "../types";
 
@@ -250,13 +249,13 @@ export class ProjectConfig extends JsonEditor<ProjectConfig.Data> {
 
     public getVolumeBySource(source: string): string | undefined {
         return (this.state.volumes || []).find((volume: string) => {
-            return volumeParse(volume).source === source;
+            return Volume.isValid(volume) && Volume.parse(volume).source === source;
         });
     }
 
     public getVolumeByDestination(destination: string): string | undefined {
         return (this.state.volumes || []).find((volume: string) => {
-            return volumeParse(volume).destination === destination;
+            return Volume.isValid(volume) && Volume.parse(volume).destination === destination;
         });
     }
 
@@ -267,7 +266,7 @@ export class ProjectConfig extends JsonEditor<ProjectConfig.Data> {
 
         const [volume, ...restVolumes] = volumes;
 
-        const {destination} = volumeParse(volume);
+        const {destination} = Volume.parse(volume);
 
         this.state.volumes = [
             ...(this.state.volumes || []).filter((v) => {
@@ -286,10 +285,14 @@ export class ProjectConfig extends JsonEditor<ProjectConfig.Data> {
 
         const [volume, ...restVolumes] = volumes;
 
-        const v = volumeParse(volume);
+        const v = Volume.parse(volume);
 
         this.state.volumes = this.state.volumes.filter((mounted): boolean => {
-            const m = volumeParse(mounted);
+            if(!Volume.isValid(mounted)) {
+                return true;
+            }
+
+            const m = Volume.parse(mounted);
 
             return v.source !== m.source && v.destination !== m.destination;
         });
@@ -362,7 +365,7 @@ export namespace ProjectConfig {
             }
         }),
         volumes: concat({
-            by: (volume: string) => volumeParse(volume).destination
+            by: (volume: string) => Volume.isValid(volume) ? Volume.parse(volume).destination : volume
         })
     };
 
@@ -379,7 +382,7 @@ export namespace ProjectConfig {
         env: merge(),
         metadata: merge(),
         volumes: concat({
-            by: (volume: string) => volumeParse(volume).destination
+            by: (volume: string) => Volume.isValid(volume) ? Volume.parse(volume).destination : volume
         }),
         ports: concat({
             by: (port: string) => {

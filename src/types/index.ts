@@ -1,7 +1,6 @@
 export * from "./ApplicationOptions";
 export * from "./DynamicModule";
 export * from "./EnvConfig";
-export * from "./FileSystemDriver";
 export * from "./InjectionToken";
 export * from "./LogLevel";
 export * from "./ModuleMetadata";
@@ -26,3 +25,7 @@ export type {
      */
     ModuleMetadata as ModuleConfig
 } from "./ModuleMetadata";
+export type {
+    /** @deprecated Moved to @wocker/helpers */
+    FileSystemDriver
+} from "@wocker/helpers";

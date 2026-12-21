@@ -1,11 +1,7 @@
 import {ModuleWrapper} from "./ModuleWrapper";
 import {Type, ProviderType, InjectionToken} from "../types";
-import {
-    ARGS_METADATA,
-    INJECT_TOKEN_METADATA,
-    PARAMTYPES_METADATA,
-    SELF_DECLARED_DEPS_METADATA
-} from "../env";
+import {getParamTypes} from "../utils/getParamTypes";
+import {INJECT_TOKEN_METADATA} from "../env";
 
 
 export class InstanceWrapper<TInput = any> {
@@ -38,20 +34,8 @@ export class InstanceWrapper<TInput = any> {
                 throw new Error("Type not defined");
             }
 
-            const types: any[] = Reflect.getMetadata(PARAMTYPES_METADATA, this._type) || [],
-                  selfTypes: any[] = Reflect.getMetadata(SELF_DECLARED_DEPS_METADATA, this._type) || [],
-                  argsMeta: any[] = Reflect.getMetadata(ARGS_METADATA, this._type) || [];
-
-            if(selfTypes.length > 0) {
-                selfTypes.forEach(({index, token}): void => {
-                    types[index] = token;
-                });
-            }
-
-            const params: any[] = types.map((type: any, index) => {
-                const optional: boolean = (argsMeta[index] || {}).optional || false;
-
-                return this.module.get(type, optional);
+            const params: any[] = getParamTypes(this._type).map((type) => {
+                return this.module.get(type.token, type.optional || false);
             });
 
             this._instance = new this._type(...params);

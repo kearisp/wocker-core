@@ -5,7 +5,8 @@ import {Factory, ApplicationContext} from "../core";
 import {AppFileSystemService} from "./AppFileSystemService";
 import {LogService} from "./LogService";
 import {ProcessService} from "./ProcessService";
-import {FileSystemDriver, LogLevel} from "../types";
+import {FileSystemDriver} from "@wocker/helpers";
+import {LogLevel} from "../types";
 import {WOCKER_DATA_DIR} from "../env";
 
 

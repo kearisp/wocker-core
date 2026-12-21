@@ -5,9 +5,9 @@ import {
     WriteStream,
     ReadStream
 } from "fs";
-import {FileSystemDriver} from "../../../types";
+import {FileSystem, FileSystemDriver} from "@wocker/helpers";
 import {AppConfigService} from "../../../services/AppConfigService";
-import {FileSystem, PluginConfig} from "../../../makes";
+import {PluginConfig} from "../../../makes";
 import {Injectable, Inject} from "../../../decorators";
 import {PLUGIN_DIR_KEY, FILE_SYSTEM_DRIVER_KEY} from "../../../env";
 

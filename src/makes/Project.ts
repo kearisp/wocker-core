@@ -1,8 +1,8 @@
+import {Volume} from "@wocker/helpers";
 import {AsyncStorage} from "../core/AsyncStorage";
 import {AppService} from "../services/AppService";
 import {ProjectRepository} from "../services/ProjectRepository";
 import {ProjectConfig} from "./ProjectConfig";
-import {volumeParse} from "../utils/volumeParse";
 import {LayerResolver} from "./LayerResolver";
 import {EnvConfig, ProjectLayerType, ProjectRef, ProjectType, PresetMode} from "../types";
 
@@ -253,13 +253,13 @@ export class Project {
 
     public getVolumeBySource(source: string): string | undefined {
         return [...this.volumes].reverse().find((volume) => {
-            return volumeParse(volume).source === source;
+            return Volume.isValid(volume) && Volume.parse(volume).source === source;
         });
     }
 
     public getVolumeByDestination(destination: string): string | undefined {
         return [...this.volumes].reverse().find((volume) => {
-            return volumeParse(volume).destination === destination;
+            return Volume.isValid(volume) && Volume.parse(volume).destination === destination;
         });
     }
 
