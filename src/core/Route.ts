@@ -70,7 +70,7 @@ export class Route {
                     name: argMeta.name,
                     params: {
                         ...argMeta.params,
-                        type: this.getArgType(index) || type,
+                        type: this.getArgType(index, type),
                         alias: argsAliases[index] || alias,
                         description: argMeta.description || description
                     }
@@ -102,7 +102,7 @@ export class Route {
                     name: argMeta.name,
                     params: {
                         ...argMeta.params,
-                        type: this.getArgType(argMeta.index) || type,
+                        type: this.getArgType(argMeta.index, type),
                         alias: argsAliases[argMeta.index] || alias,
                         description: argsDescription[argMeta.index] || description
                     }
@@ -119,7 +119,7 @@ export class Route {
         return this.completions.length > 0;
     }
 
-    public getArgType(index: number): string | undefined {
+    public getArgType(index: number, declaredType?: string): string | undefined {
         switch(this.designTypes[index]) {
             case String:
                 return "string";
@@ -130,8 +130,11 @@ export class Route {
             case Number:
                 return "number";
 
+            case Array:
+                return declaredType || "string";
+
             default:
-                return undefined;
+                return declaredType;
         }
     }
 }

@@ -43,8 +43,6 @@ type SelectOption = BaseVariableConfig & {
 
 export type PresetVariableConfig = TextOption | ConfirmOption | SelectOption;
 
-export type PresetProperties = PickProperties<Preset>;
-
 export abstract class Preset {
     public name: string;
     public version: string;
@@ -62,7 +60,7 @@ export abstract class Preset {
     public volumes?: string[];
     public volumeOptions?: string[];
 
-    protected constructor(data: PresetProperties) {
+    protected constructor(data: Preset.Data) {
         this.name = data.name;
         this.version = data.version;
         this.type = data.type;
@@ -83,11 +81,11 @@ export abstract class Preset {
     /**
      * @deprecated
      */
-    public toJSON(): PresetProperties {
+    public toJSON(): Preset.Data {
         return this.toObject();
     }
 
-    public toObject(): PresetProperties {
+    public toObject(): Preset.Data {
         return {
             name: this.name,
             version: this.version,
@@ -101,3 +99,10 @@ export abstract class Preset {
         };
     }
 }
+
+export namespace Preset {
+    export type Data = PickProperties<Preset>;
+}
+
+/** @deprecated */
+export type PresetProperties = Preset.Data;

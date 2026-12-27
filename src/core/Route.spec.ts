@@ -103,6 +103,23 @@ describe("Route", (): void => {
         ]);
     });
 
+    it("should treat array options as string unless a type is declared", (): void => {
+        class TestController {
+            @Command("test")
+            public testRoute(
+                @Option("dns", "d")
+                _dns?: string[],
+                @Option("port", {type: "number", alias: "p"})
+                _ports?: number[]
+            ): void {}
+        }
+
+        const route = new Route(TestController, "testRoute");
+
+        expect(route.args[0].params.type).toBe("string");
+        expect(route.args[1].params.type).toBe("number");
+    });
+
     it("should return empty command names for non-existent method", (): void => {
         class TestController {
             @Command("test-command")

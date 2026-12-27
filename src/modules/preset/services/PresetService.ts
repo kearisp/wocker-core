@@ -2,23 +2,22 @@ import {EnvConfig} from "../../../types";
 import {Preset} from "../makes/Preset";
 
 
-type SearchOptions = Partial<{
-    name: string;
-    source: string;
-    version: string;
-    path: string;
-}>;
-
-abstract class PresetService {
+export abstract class PresetService {
     public abstract getImageName(preset: any, buildArgs?: EnvConfig): string;
     public abstract save(preset: any): Promise<void>;
     public abstract get(name: string): Promise<any|null>;
-    public abstract search(options?: SearchOptions): Preset[];
-    public abstract searchOne(options?: SearchOptions): Preset | null;
+    public abstract search(options?: PresetService.SearchParams): Preset[];
+    public abstract searchOne(options?: PresetService.SearchParams): Preset | null;
 }
 
+export namespace PresetService {
+    export type SearchParams = Partial<{
+        name: string;
+        source: string;
+        version: string;
+        path: string;
+    }>;
+}
 
-export {
-    PresetService,
-    SearchOptions as PresetServiceSearchOptions
-};
+/** @deprecated */
+export type PresetServiceSearchOptions = PresetService.SearchParams;
